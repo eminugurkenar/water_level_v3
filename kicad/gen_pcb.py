@@ -209,6 +209,11 @@ text("U3 HC-SR04", X_U3 - 2.0, Y_U3 - 3.5, size=0.9)
 for label, pin in [("VCC", "1"), ("TRIG", "2"), ("ECHO", "3"), ("GND", "4")]:
     text(label, X_U3 - 3.2, P("U3", pin)[1], size=0.8)
 text("G D S", X_Q - 2.54, Y_Q - 3.0, size=0.8)
+# Part names and values (silkscreen is on the component side only, so overlap with copper does not matter)
+text("ESP32-C6 Super Mini", ESP_X - 7.62, ESP_Y - 12.0, size=0.9, rot=90)
+text("IRLZ44NPBF", X_Q - 1.5, Y_Q + 6.0, size=0.9)
+text("100R", X_R1 + 3.8, 87.2, size=0.9)
+text("100k", X_R2 + 5.6, Y_Q + 3.8, size=0.9, rot=90)
 text("Water level sensor v3", CX, Y0 + 1.6, size=0.9)
 
 
