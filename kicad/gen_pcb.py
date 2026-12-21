@@ -215,6 +215,15 @@ text("IRLZ44NPBF", X_Q - 1.5, Y_Q + 6.0, size=0.9)
 text("100R", X_R1 + 3.8, 87.2, size=0.9)
 text("100k", X_R2 + 5.6, Y_Q + 3.8, size=0.9, rot=90)
 text("Water level sensor v3", CX, Y0 + 1.6, size=0.9)
+# Names on the copper too (mirrored, so they read correctly on the etched board); they show in both the toner and the dry-film prints
+def cu(s, x, y, rot=0):
+    text(s, x, y, layer=pcbnew.B_Cu, size=1.0, mirror=True, rot=rot)
+cu("VOUT", 118.5, 51.7)
+cu("U2 ESP32-C6", ESP_X - 7.62, ESP_Y - 19.0, rot=90)
+cu("Q1 IRLZ44NPBF", 160.0, 69.3)
+cu("R2 100k", 165.5, 76.5)
+cu("R1 100R", 165.5, 84.0)
+cu("U3", 167.8, 52.0)
 
 
 out = f"{KDIR}/water_level.kicad_pcb"
