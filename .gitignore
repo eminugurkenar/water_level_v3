@@ -1,0 +1,9 @@
+test_echo/*.log
+.DS_Store
+
+# KiCad per-user and temporary files
+*.kicad_prl
+*-backups/
+*.lck
+\#auto_saved_files\#
+fp-info-cache

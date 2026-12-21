@@ -1,0 +1,3 @@
+(sym_lib_table (version 7)
+  (lib (name "water_level")(type "KiCad")(uri "${KIPRJMOD}/water_level.kicad_sym")(options "")(descr "Water level sensor parts"))
+)
