@@ -124,6 +124,12 @@ for ref, (lib, name, x, y, rot, ref_vis) in PARTS.items():
         key = (ref, pad.GetNumber())
         if key in pad_net:
             pad.SetNet(nets[pad_net[key]])
+        # Thicker rings (>= 0.5 mm) for hand etching, up to 2.0 mm so pads on 2.54 mm pitch keep 0.5 mm clearance
+        d = pcbnew.ToMM(pad.GetDrillSizeX())
+        if d and pcbnew.ToMM(pad.GetSizeX()) < 2.0 and d < 1.5:
+            want = FromMM(min(d + 1.0, 2.0))
+            sz = pad.GetSize()
+            pad.SetSize(VECTOR2I(max(sz.x, want), max(sz.y, want)))
 
 
 def pad_pos(ref, num):
